@@ -3,7 +3,7 @@ resource "aws_instance" "ec2" {
   ami           = data.aws_ami.amazon_linux.id
   instance_type = "t3.micro"
 
-  subnet_id = data.aws_subnet.public_subnet.id
+  subnet_id = data.aws_subnets.public.ids[0]
 
   key_name = var.key_name
 
@@ -33,7 +33,7 @@ resource "aws_volume_attachment" "attach" {
 
   device_name = "/dev/sdb"
 
-  volume_id   = aws_ebs_volume.ebs.id
+  volume_id = aws_ebs_volume.ebs.id
 
   instance_id = aws_instance.ec2.id
 

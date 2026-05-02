@@ -1,11 +1,14 @@
 data "aws_vpc" "ce_learner" {
+
   filter {
     name   = "tag:Name"
     values = ["ce-learner-vpc"]
   }
+
 }
 
-data "aws_subnet" "public_subnet" {
+data "aws_subnets" "public" {
+
   filter {
     name   = "vpc-id"
     values = [data.aws_vpc.ce_learner.id]
@@ -15,6 +18,7 @@ data "aws_subnet" "public_subnet" {
     name   = "tag:Name"
     values = ["ce-learner-vpc-public-*"]
   }
+
 }
 
 data "aws_ami" "amazon_linux" {
